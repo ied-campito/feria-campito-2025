@@ -88,3 +88,8 @@ export function getStorageInstance() {
 
 // Exportar para uso en otros módulos
 export { app, db, auth, storage };
+
+// Inicializar automáticamente al importar este módulo para que las
+// variables exportadas (auth, db, storage) no sean undefined cuando otros
+// módulos las importen y las utilicen inmediatamente.
+initializeFirebase();

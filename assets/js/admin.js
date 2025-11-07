@@ -1,9 +1,9 @@
-import { auth, db, storage } from "../firebase-init.js";
+import { auth, db, storage } from "./firebase-init.js";
 import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
-} from "https://www.gstatic.com/firebasejs/9.0.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import {
   collection,
   addDoc,
@@ -15,13 +15,13 @@ import {
   orderBy,
   getDocs,
   Timestamp,
-} from "https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import {
   ref,
   uploadBytesResumable,
   getDownloadURL,
   deleteObject,
-} from "https://www.gstatic.com/firebasejs/9.0.0/firebase-storage.js";
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 
 // Login functionality
 const loginForm = document.getElementById("loginForm");
@@ -36,8 +36,7 @@ if (loginForm) {
       await signInWithEmailAndPassword(auth, email, password);
       window.location.href = "dashboard.html";
     } catch (error) {
-      errorMessage.textContent =
-        "Error de autenticación. Verifique sus credenciales.";
+      errorMessage.textContent = error;
       errorMessage.style.display = "block";
     }
   });
@@ -224,5 +223,139 @@ window.deleteStand = async (standId) => {
   }
 };
 
-// Similar implementations for events and contacts management...
-// (Code continues with events and contacts CRUD operations)
+// Events Management
+async function loadEvents() {
+  const tableBody = document.getElementById("eventsTableBody");
+  if (!tableBody) return;
+
+  try {
+    const eventsRef = collection(db, "events");
+    const q = query(eventsRef, orderBy("createdAt", "desc"));
+    const querySnapshot = await getDocs(q);
+
+    tableBody.innerHTML = "";
+    querySnapshot.forEach((docItem) => {
+      const event = docItem.data();
+      const row = `
+        <tr>
+          <td>${event.title}</td>
+          <td>${formatDate(event.startDateTime || event.createdAt)}</td>
+          <td>${event.location || "-"}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary me-1" onclick="editEvent('${docItem.id}')">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteEvent('${docItem.id}')">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+      tableBody.insertAdjacentHTML("beforeend", row);
+    });
+  } catch (error) {
+    console.error("Error al cargar eventos:", error);
+    // Show a developer-friendly hint when permission issues occur
+    if (error && error.code === "permission-denied") {
+      console.warn(
+        "Las reglas de seguridad de Firestore están impidiendo la lectura de eventos. Verifica las reglas o que el usuario tenga permisos."
+      );
+    }
+  }
+}
+
+// Event form handler (basic placeholder)
+const eventForm = document.getElementById("eventForm");
+if (eventForm) {
+  eventForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const formData = new FormData(eventForm);
+    const eventData = {
+      title: formData.get("title"),
+      slug: createSlug(formData.get("title")),
+      description: formData.get("description"),
+      startDateTime: formData.get("startDateTime") ? new Date(formData.get("startDateTime")) : null,
+      endDateTime: formData.get("endDateTime") ? new Date(formData.get("endDateTime")) : null,
+      location: formData.get("location"),
+      speakers: formData.get("speakers") ? formData.get("speakers").split("\n").map(s=>s.trim()).filter(Boolean) : [],
+      stands_linked: [],
+      createdAt: Timestamp.now(),
+    };
+
+    try {
+      await addDoc(collection(db, "events"), eventData);
+      eventForm.reset();
+      bootstrap.Modal.getInstance(document.getElementById("eventModal")).hide();
+      loadEvents();
+    } catch (error) {
+      console.error("Error al guardar evento:", error);
+      alert("No se pudo guardar el evento. Verifica permisos en Firestore.");
+    }
+  });
+}
+
+window.editEvent = async (eventId) => {
+  // Implementation placeholder
+};
+
+window.deleteEvent = async (eventId) => {
+  if (!confirm("¿Está seguro de eliminar este evento?")) return;
+  try {
+    await deleteDoc(doc(db, "events", eventId));
+    loadEvents();
+  } catch (error) {
+    console.error("Error al eliminar evento:", error);
+  }
+};
+
+// Contacts Management
+async function loadContacts() {
+  const tableBody = document.getElementById("contactsTableBody");
+  if (!tableBody) return;
+
+  try {
+    const contactsRef = collection(db, "contacts");
+    const q = query(contactsRef, orderBy("createdAt", "desc"));
+    const querySnapshot = await getDocs(q);
+
+    tableBody.innerHTML = "";
+    querySnapshot.forEach((docItem) => {
+      const contact = docItem.data();
+      const row = `
+        <tr>
+          <td>${formatDate(contact.createdAt)}</td>
+          <td>${contact.name || contact.email || "-"}</td>
+          <td>${contact.email || "-"}</td>
+          <td>${contact.status || "Nuevo"}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary me-1" onclick="viewContact('${docItem.id}')">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteContact('${docItem.id}')">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+      tableBody.insertAdjacentHTML("beforeend", row);
+    });
+  } catch (error) {
+    console.error("Error al cargar contactos:", error);
+  }
+}
+
+window.viewContact = async (contactId) => {
+  // Placeholder to view contact details
+};
+
+window.deleteContact = async (contactId) => {
+  if (!confirm("¿Eliminar mensaje de contacto?")) return;
+  try {
+    await deleteDoc(doc(db, "contacts", contactId));
+    loadContacts();
+  } catch (error) {
+    console.error("Error al eliminar contacto:", error);
+  }
+};
+
+// End of events & contacts management
