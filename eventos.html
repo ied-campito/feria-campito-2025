@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eventos - Feria de Emprendimiento 2025</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img
+            src="assets/images/logo.svg"
+            alt="Logo Feria"
+            height="40"
+            class="me-2"
+          />
+          <span class="fw-bold">Feria 2025</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="catalogo.html">Catálogo</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="eventos.html">Eventos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contacto.html">Contacto</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h1 class="display-4 text-white mb-4">Agenda de Eventos</h1>
+            <p class="lead text-white-50">
+              Descubre charlas, talleres y actividades sobre sostenibilidad y
+              reciclaje de PET
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Calendar -->
+    <section class="container my-5">
+      <div class="row">
+        <!-- Calendar Sidebar -->
+        <div class="col-lg-4 mb-4">
+          <div class="glass-card p-4">
+            <h3>Filtrar por Fecha</h3>
+            <div class="mb-3">
+              <label class="form-label">Desde</label>
+              <input type="date" class="form-control" id="startDate" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Hasta</label>
+              <input type="date" class="form-control" id="endDate" />
+            </div>
+            <button class="btn btn-primary w-100" id="filterDates">
+              <i class="fas fa-filter me-2"></i>Filtrar
+            </button>
+          </div>
+        </div>
+
+        <!-- Events List -->
+        <div class="col-lg-8">
+          <div id="eventsList">
+            <!-- Events will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start">
+            <p class="mb-0">
+              &copy; 2025 Feria de Emprendimiento - IED EL CAMPITO
+            </p>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-inline text-center text-md-end mb-0">
+              <li class="list-inline-item">
+                <a href="#" class="text-light">
+                  <i class="fab fa-facebook"></i>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="#" class="text-light">
+                  <i class="fab fa-instagram"></i>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="#" class="text-light">
+                  <i class="fab fa-twitter"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Event Details Modal -->
+    <div class="modal fade" id="eventModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="eventTitle"></h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-8">
+                <p class="lead" id="eventDescription"></p>
+                <hr />
+                <h6>Expositores:</h6>
+                <ul id="speakersList"></ul>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <i class="fas fa-calendar me-2"></i>
+                  <span id="eventDate"></span>
+                </div>
+                <div class="mb-3">
+                  <i class="fas fa-clock me-2"></i>
+                  <span id="eventTime"></span>
+                </div>
+                <div class="mb-3">
+                  <i class="fas fa-map-marker-alt me-2"></i>
+                  <span id="eventLocation"></span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3">
+              <h6>Stands Relacionados:</h6>
+              <div class="row" id="relatedStands"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script type="module" src="assets/js/events.js"></script>
+  </body>
+</html>

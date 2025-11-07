@@ -1,0 +1,49 @@
+# Feria de Emprendimiento 2025 — IED EL CAMPITO
+## Catálogo Digital de Iniciativas PET
+
+Este proyecto es una plataforma web que sirve como catálogo digital permanente de la Feria de Emprendimiento 2025, con especial énfasis en iniciativas relacionadas con el reciclaje y reutilización de plásticos PET.
+
+### Nuestra Relación con los Plásticos PET
+
+Este proyecto promueve la reducción, reutilización y reciclaje de plásticos PET a través de la visibilización de emprendimientos y acciones locales. La Feria de Emprendimiento 2025 — IED EL CAMPITO busca:
+
+* Mostrar iniciativas que transforman PET en productos útiles (textiles, mobiliario, artesanías y soluciones de packaging).
+* Conectar emprendedores, proveedores y consumidores con información clara y contacto directo.
+* Educar visitantes mediante charlas y materiales sobre el impacto ambiental del PET y buenas prácticas de recolección y reciclaje.
+* Incentivar alianzas entre colegios, organizaciones y empresas para proyectos de recolección y reutilización de PET.
+
+### Beneficios para los Participantes
+
+La plataforma sirve como catálogo permanente y herramienta de difusión para proyectos sostenibles con foco en PET, permitiendo que cada iniciativa gane visibilidad antes, durante y después del evento. En la ficha de cada stand se puede destacar:
+
+* Si el proyecto utiliza PET reciclado
+* Su proceso productivo
+* Cómo las personas pueden apoyar o participar en campañas de recolección
+
+### Impacto Ambiental y Social
+
+Este proyecto no solo busca ser un evento más, sino crear un ecosistema permanente de colaboración y visibilización de iniciativas sostenibles. Al mantener el catálogo activo después de la feria, facilitamos:
+
+1. La conexión continua entre emprendedores y potenciales clientes/colaboradores
+2. El seguimiento de proyectos y su evolución
+3. La inspiración para nuevas iniciativas relacionadas con PET
+4. La educación permanente sobre sostenibilidad y reciclaje
+
+### Tecnologías Implementadas
+
+El proyecto utiliza tecnologías modernas y accesibles:
+
+* Frontend: HTML5, CSS3, JavaScript (ES6+)
+* Diseño: Bootstrap 5 con efectos glassmorphism
+* Backend: Firebase (Firestore + Storage)
+* Autenticación: Firebase Auth
+* Hosting: GitHub Pages
+
+### Características Principales
+
+* Catálogo digital de stands con filtros por categoría
+* Sección de eventos y talleres
+* Formulario de contacto
+* Panel administrativo para gestión de contenido
+* Diseño responsive y accesible
+* Integración con redes sociales

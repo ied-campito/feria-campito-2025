@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Feria de Emprendimiento 2025 - IED EL CAMPITO. Catálogo digital de emprendimientos sostenibles con enfoque en reciclaje PET."
+    />
+    <meta
+      property="og:title"
+      content="Feria de Emprendimiento 2025 - IED EL CAMPITO"
+    />
+    <meta
+      property="og:description"
+      content="Descubre emprendimientos sostenibles y proyectos con plásticos PET reciclados"
+    />
+    <meta property="og:type" content="website" />
+    <title>Inicio - Feria de Emprendimiento 2025</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img
+            src="assets/images/logo.svg"
+            alt="Logo Feria"
+            height="40"
+            class="me-2"
+          />
+          <span class="fw-bold">Feria 2025</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="catalogo.html">Catálogo</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="eventos.html">Eventos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contacto.html">Contacto</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="admin/login.html">
+                <i class="fas fa-user-shield"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section min-vh-100 d-flex align-items-center">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+            <h1 class="display-4 text-white mb-4 fade-in">
+              Feria de Emprendimiento 2025
+            </h1>
+            <p class="lead text-white-50 mb-4 fade-in">
+              Descubre iniciativas innovadoras que transforman el PET en
+              soluciones sostenibles para un futuro mejor.
+            </p>
+            <div
+              class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start"
+            >
+              <a href="catalogo.html" class="btn btn-primary btn-lg fade-in">
+                <i class="fas fa-search me-2"></i>Explorar Stands
+              </a>
+              <a
+                href="eventos.html"
+                class="btn btn-outline-light btn-lg fade-in"
+              >
+                <i class="fas fa-calendar-alt me-2"></i>Ver Eventos
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="search-container p-4 fade-in">
+              <h2 class="h4 text-white mb-4 text-center">Buscar Iniciativas</h2>
+              <div class="mb-4">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    id="searchInput"
+                    placeholder="Buscar por nombre, categoría o etiqueta..."
+                  />
+                  <button class="btn btn-primary" type="button">
+                    <i class="fas fa-search"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="d-flex justify-content-center flex-wrap gap-2">
+                <button class="btn btn-sm btn-outline-light" data-filter="all">
+                  Todos
+                </button>
+                <button
+                  class="btn btn-sm btn-outline-light"
+                  data-filter="producto"
+                >
+                  <i class="fas fa-box me-1"></i>Productos
+                </button>
+                <button
+                  class="btn btn-sm btn-outline-light"
+                  data-filter="campaña"
+                >
+                  <i class="fas fa-bullhorn me-1"></i>Campañas
+                </button>
+                <button class="btn btn-sm btn-outline-light" data-filter="pet">
+                  <i class="fas fa-recycle me-1"></i>PET
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row text-center mb-5">
+          <div class="col">
+            <h2 class="fw-bold mb-3">Nuestra Misión</h2>
+            <p class="text-muted">
+              Promoviendo la sostenibilidad a través del emprendimiento
+            </p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-3 col-sm-6">
+            <div class="value-card glass-card text-center p-4">
+              <div class="value-icon mb-3">
+                <i class="fas fa-recycle fa-3x text-primary"></i>
+              </div>
+              <h5 class="fw-bold">Reciclaje PET</h5>
+              <p class="text-muted small">
+                Transformamos residuos en oportunidades
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="value-card glass-card text-center p-4">
+              <div class="value-icon mb-3">
+                <i class="fas fa-lightbulb fa-3x text-warning"></i>
+              </div>
+              <h5 class="fw-bold">Innovación</h5>
+              <p class="text-muted small">Productos creativos y sostenibles</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="value-card glass-card text-center p-4">
+              <div class="value-icon mb-3">
+                <i class="fas fa-hands-helping fa-3x text-success"></i>
+              </div>
+              <h5 class="fw-bold">Comunidad</h5>
+              <p class="text-muted small">Conectamos emprendedores locales</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="value-card glass-card text-center p-4">
+              <div class="value-icon mb-3">
+                <i class="fas fa-leaf fa-3x text-teal"></i>
+              </div>
+              <h5 class="fw-bold">Sostenibilidad</h5>
+              <p class="text-muted small">Cuidamos nuestro planeta</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Stands Preview -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col-md-8">
+            <h2 class="fw-bold">Emprendimientos Destacados</h2>
+            <p class="text-muted">Iniciativas que marcan la diferencia</p>
+          </div>
+          <div class="col-md-4 text-end">
+            <a href="catalogo.html" class="btn btn-outline-primary">
+              Ver todos <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+        <div id="featuredStands" class="row g-4">
+          <!-- Stands will be loaded here dynamically -->
+          <div class="col-12 text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Cargando...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About PET Section -->
+    <section class="py-5 bg-gradient-teal">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="glass-card p-5">
+              <h2 class="fw-bold mb-4 text-center">
+                Nuestra Relación con los Plásticos PET
+              </h2>
+              <p class="lead mb-4">
+                Este proyecto promueve la reducción, reutilización y reciclaje
+                de plásticos PET a través de la visibilización de
+                emprendimientos y acciones locales.
+              </p>
+              <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-check-circle fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5 class="fw-bold">Transformación</h5>
+                      <p class="text-muted">
+                        Mostramos iniciativas que transforman PET en productos
+                        útiles: textiles, mobiliario, artesanías y soluciones de
+                        packaging.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-check-circle fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5 class="fw-bold">Conexión</h5>
+                      <p class="text-muted">
+                        Conectamos emprendedores, proveedores y consumidores con
+                        información clara y contacto directo.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-check-circle fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5 class="fw-bold">Educación</h5>
+                      <p class="text-muted">
+                        Educamos visitantes mediante charlas y materiales sobre
+                        el impacto ambiental del PET y buenas prácticas.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <i class="fas fa-check-circle fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5 class="fw-bold">Alianzas</h5>
+                      <p class="text-muted">
+                        Incentivamos alianzas entre colegios, organizaciones y
+                        empresas para proyectos de recolección y reutilización.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <h2 class="fw-bold mb-4">¿Tienes un emprendimiento sostenible?</h2>
+            <p class="lead text-muted mb-4">
+              Únete a nuestra comunidad y da visibilidad a tu proyecto
+            </p>
+            <a href="contacto.html" class="btn btn-primary btn-lg">
+              Contáctanos <i class="fas fa-envelope ms-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start">
+            <p class="mb-0">
+              &copy; 2025 Feria de Emprendimiento - IED EL CAMPITO
+            </p>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-inline text-center text-md-end mb-0">
+              <li class="list-inline-item">
+                <a href="#" class="text-light">
+                  <i class="fab fa-facebook"></i>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="#" class="text-light">
+                  <i class="fab fa-instagram"></i>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="#" class="text-light">
+                  <i class="fab fa-twitter"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script type="module" src="assets/js/index.js"></script>
+  </body>
+</html>

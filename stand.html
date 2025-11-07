@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalle de Stand - Feria de Emprendimiento 2025</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img
+            src="assets/images/logo.svg"
+            alt="Logo Feria"
+            height="40"
+            class="me-2"
+          />
+          <span class="fw-bold">Feria 2025</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="catalogo.html">Catálogo</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="eventos.html">Eventos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contacto.html">Contacto</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-5 pt-5">
+      <div class="row" id="standDetail">
+        <!-- Content will be loaded dynamically -->
+        <div class="col-md-8">
+          <div class="glass-card p-4 mb-4">
+            <h1 class="display-5" id="standName"></h1>
+            <div class="d-flex align-items-center mb-3">
+              <span class="badge bg-primary me-2" id="standCategory"></span>
+              <span class="badge badge-pet" id="petBadge" style="display: none"
+                >PET</span
+              >
+            </div>
+            <p class="lead" id="shortDescription"></p>
+            <hr />
+            <div id="standDescription"></div>
+          </div>
+
+          <!-- Gallery -->
+          <div class="glass-card p-4 mb-4">
+            <h3>Galería</h3>
+            <div class="row g-3" id="imageGallery">
+              <!-- Images will be loaded here -->
+            </div>
+          </div>
+
+          <!-- Related Events -->
+          <div class="glass-card p-4">
+            <h3>Eventos Relacionados</h3>
+            <div id="relatedEvents">
+              <!-- Events will be loaded here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-4">
+          <!-- Contact Info -->
+          <div class="glass-card p-4 mb-4">
+            <h3>Contacto</h3>
+            <ul class="list-unstyled" id="contactInfo">
+              <li class="mb-2">
+                <i class="fas fa-envelope me-2"></i>
+                <span id="contactEmail"></span>
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-phone me-2"></i>
+                <span id="contactPhone"></span>
+              </li>
+            </ul>
+            <div class="social-links mt-3" id="socialLinks">
+              <!-- Social links will be added here -->
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div class="glass-card p-4">
+            <h3>Etiquetas</h3>
+            <div class="d-flex flex-wrap gap-2" id="tagsList">
+              <!-- Tags will be added here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start">
+            <p class="mb-0">
+              &copy; 2025 Feria de Emprendimiento - IED EL CAMPITO
+            </p>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-inline text-center text-md-end mb-0">
+              <li class="list-inline-item">
+                <a href="#" class="text-light">
+                  <i class="fab fa-facebook"></i>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="#" class="text-light">
+                  <i class="fab fa-instagram"></i>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="#" class="text-light">
+                  <i class="fab fa-twitter"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal for Image Gallery -->
+    <div class="modal fade" id="imageModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-body p-0">
+            <img src="" class="img-fluid" id="modalImage" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script type="module" src="assets/js/stand.js"></script>
+  </body>
+</html>
