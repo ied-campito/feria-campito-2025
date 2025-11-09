@@ -1,10 +1,11 @@
 import { db } from "./firebase-init.js";
+import "./ripple.js";
 import {
   collection,
   query,
   where,
   getDocs,
-} from "https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 export class SearchManager {
   constructor(searchInputId, resultsContainerId) {
@@ -54,9 +55,11 @@ export class SearchManager {
         const data = doc.data();
         return `
         <div class="col-md-4 mb-4 fade-in">
-          <div class="glass-card stand-card">
-            <img src="${data.images[0] || "assets/images/placeholder.jpg"}" 
-                 alt="${data.name}" class="card-img-top">
+      <div class="md-card stand-card">
+      <img src="${
+        data.cover_image || data.images?.[0] || "assets/images/placeholder.jpg"
+      }" 
+        alt="${data.name}" class="card-img-top">
             <div class="card-body">
               <h5 class="card-title">${data.name}</h5>
               <p class="card-text">${data.short_description}</p>

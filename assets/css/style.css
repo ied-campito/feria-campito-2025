@@ -13,27 +13,62 @@ body {
   font-family: "Poppins", sans-serif;
 }
 
-/* Efecto Glassmorphism */
+/* Navbar and material-style cards */
 .glass-nav {
-  background: rgba(15, 118, 110, 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--glass-border);
-  transition: all 0.3s ease;
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: white;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(2, 6, 23, 0.08);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.08);
 }
 
+.md-card,
 .glass-card {
-  background: var(--glass-background);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  border-radius: 15px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(2, 6, 23, 0.08), 0 1px 2px rgba(2, 6, 23, 0.06);
+  border: 1px solid rgba(2, 6, 23, 0.04);
+  transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 0.28s ease, padding 0.2s ease;
+  padding: 1rem;
+}
+.institution-banner {
+  border-left: 4px solid var(--accent-color);
 }
 
+.md-card .icon-large {
+  font-size: 2.2rem;
+  color: var(--primary-color);
+}
+
+.highlight-list li {
+  margin-bottom: 0.5rem;
+}
+
+.cta-hero {
+  background: rgba(15, 118, 110, 0.06);
+  border-radius: 12px;
+  padding: 1.6rem;
+}
+
+.small-badge {
+  display: inline-block;
+  background: var(--accent-color);
+  color: #fff;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.md-card:hover,
 .glass-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-6px);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.12), 0 2px 6px rgba(2, 6, 23, 0.08);
 }
 
 /* Animaciones */
@@ -65,13 +100,18 @@ body {
 
 /* Hero Section */
 .hero-section {
-  min-height: 100vh;
+  /* Make hero content vertically centered across all pages.
+     Subtract navbar height (80px) from viewport so fixed-top nav doesn't overlap. */
+  min-height: calc(100vh - 80px);
   background: linear-gradient(
     135deg,
     var(--primary-color),
     var(--secondary-color)
   );
-  padding-top: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
   position: relative;
   overflow: hidden;
 }
@@ -122,48 +162,72 @@ body {
   transform: scale(1.05);
 }
 
-/* Tarjetas de Stand */
+/* Tarjetas de Stand - ajustes de tamaño y espaciado */
 .stand-card {
   height: 100%;
   display: flex;
   flex-direction: column;
+  gap: 0.75rem;
 }
 
 .stand-card img {
-  border-radius: 15px 15px 0 0;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
   object-fit: cover;
-  height: 200px;
+  height: 220px;
+  width: 100%;
 }
 
 .stand-card .card-body {
   flex: 1;
+  padding: 0.9rem;
+}
+
+.stand-card .card-body h5 {
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+}
+.stand-card .card-body p {
+  margin-bottom: 0.45rem;
+  color: #6b7280;
+}
+.stand-card .card-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.6rem;
 }
 
 /* Formularios */
 .form-control {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid var(--glass-border);
-  color: var(--primary-color);
+  background: #fff;
+  border: 1px solid rgba(2, 6, 23, 0.06);
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
 }
 
 .form-control:focus {
-  background: rgba(255, 255, 255, 0.2);
+  background: #fff;
   border-color: var(--accent-color);
-  box-shadow: 0 0 0 0.2rem rgba(45, 212, 191, 0.25);
+  box-shadow: 0 6px 20px rgba(45, 212, 191, 0.12);
+  outline: none;
 }
 
 /* Modal */
 .modal-content {
-  background: var(--glass-background);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(2, 6, 23, 0.12);
+  border: none;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
   .hero-section {
-    padding-top: 60px;
+    /* on small screens the navbar is slightly smaller */
+    min-height: calc(100vh - 60px);
+    padding: 20px 0;
   }
 
   .search-container {
@@ -191,29 +255,73 @@ body {
 .btn-primary {
   background-color: var(--primary-color);
   border-color: var(--primary-color);
-  transition: all 0.3s ease;
+  color: #ffffff;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease;
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.12);
 }
 
 .btn-primary:hover {
   background-color: var(--secondary-color);
-  border-color: var(--secondary-color);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(15, 118, 110, 0.14);
+}
+
+/* Ripple effect for buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 600ms linear;
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
 }
 
 /* Footer */
 .footer {
-  background: var(--primary-color);
-  color: white;
+  background: linear-gradient(
+    90deg,
+    var(--secondary-color),
+    var(--primary-color)
+  );
+  color: #ffffff;
   padding: 2rem 0;
   margin-top: auto;
 }
 
 .social-links a {
-  color: white;
+  color: rgba(255, 255, 255, 0.9);
   margin: 0 10px;
-  transition: transform 0.3s ease;
+  transition: transform 0.18s ease, color 0.18s ease;
 }
 
 .social-links a:hover {
   transform: translateY(-3px);
+  color: #d1fae5;
+}
+
+/* Navbar link colors */
+.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+.navbar .nav-link.active {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+.navbar .navbar-brand,
+.navbar .navbar-brand img {
+  color: white;
 }

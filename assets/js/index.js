@@ -1,4 +1,5 @@
 import { db } from "./firebase-init.js";
+import "./ripple.js";
 import {
   collection,
   query,
@@ -6,7 +7,7 @@ import {
   orderBy,
   limit,
   getDocs,
-} from "https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   initializeSearchFilters();
@@ -61,6 +62,9 @@ async function loadFeaturedStands() {
 
     querySnapshot.forEach((doc) => {
       const stand = doc.data();
+      // Ensure featured cards use cover image if present
+      stand._cover =
+        stand.cover_image || (stand.images && stand.images[0]) || null;
       const card = createStandCard(stand, doc.id);
       standsContainer.appendChild(card);
     });
@@ -102,9 +106,14 @@ function createStandCard(stand, id) {
   col.className = "col-md-4 mb-4";
 
   col.innerHTML = `
-    <div class="glass-card h-100">
-      <img src="${stand.images[0] || "assets/images/placeholder.jpg"}" 
-           class="card-img-top" alt="${stand.name}">
+    <div class="md-card h-100">
+      ${
+        stand.cover_image || stand._cover || (stand.images && stand.images[0])
+          ? `<img src="${
+              stand.cover_image || stand._cover || stand.images[0]
+            }" class="card-img-top" alt="${stand.name}">`
+          : ""
+      }
       <div class="card-body">
         <h5 class="card-title">${stand.name}</h5>
         <p class="card-text">${stand.short_description}</p>
@@ -132,7 +141,7 @@ function createEventCard(event, id) {
   const date = event.startDateTime.toDate();
 
   col.innerHTML = `
-    <div class="glass-card h-100">
+    <div class="md-card h-100">
       <div class="card-body">
         <div class="d-flex align-items-center mb-3">
           <div class="event-date text-center me-3">

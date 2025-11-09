@@ -275,6 +275,10 @@ async function loadSampleStands() {
 
   for (const stand of sampleStands) {
     try {
+      // Ensure cover_image field exists (use first image as cover if present)
+      if (Array.isArray(stand.images) && stand.images.length > 0) {
+        stand.cover_image = stand.images[0];
+      }
       await addDoc(standsCol, stand);
       count++;
       console.log(`✅ Stand ${count}/${sampleStands.length}: ${stand.name}`);
